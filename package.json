@@ -1,0 +1,12 @@
+{
+  "name": "grok-x-search-mcp",
+  "version": "1.0.0",
+  "description": "MCP server providing Grok x_search tool for Claude CLI",
+  "type": "module",
+  "main": "server.js",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "node-fetch": "^3.3.2",
+    "socks-proxy-agent": "^9.0.0"
+  }
+}

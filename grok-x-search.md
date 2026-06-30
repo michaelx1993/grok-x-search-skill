@@ -10,7 +10,7 @@ Search X (Twitter) and the web using xAI's Grok model with native x_search and w
 ## Prerequisites
 
 - MCP server must be configured in `.claude.json` (see install.sh)
-- XAI_API_KEY must be set (stored in 1Password `ops/xai_api_key`)
+- XAI_API_KEY must be set in the local shell or a local secret manager
 - Optional: SOCKS_PROXY for proxy routing
 
 ## Available Tools
@@ -39,9 +39,18 @@ Use tool: mcp__grok-x-search__x_search with query: "your search query"
 Use tool: mcp__grok-x-search__grok_search with query: "your search query"
 ```
 
+## Optional OpenClaw Handoff
+
+Use this skill for discovery and summarization. If an OpenClaw workflow needs a
+reviewable X/Twitter source packet or account-side action planning, pass the
+chosen public post URLs or search query to TweetClaw after this search step.
+TweetClaw should keep public URLs, timestamps, visible metrics, and thread
+context as evidence, and any posting, reply, follow, DM, or scheduling action
+should remain approval-gated.
+
 ## Troubleshooting
 
 If tools are not available:
 1. Check MCP server is configured: `grep grok ~/.claude.json`
-2. Verify API key: `ssh frank 'op read "op://ops/xai_api_key/password"'`
-3. Test server manually: `XAI_API_KEY=xxx node /home/ecs-user/mcp-servers/grok-x-search/server.js`
+2. Verify the local `XAI_API_KEY` is available without printing its value
+3. Test server manually: `XAI_API_KEY=<redacted> node ./server.js`
